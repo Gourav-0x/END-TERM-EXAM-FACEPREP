@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Blog</title>
+  <style>
+    :root {
+      --bg: #f3f5f8;
+      --text: #202733;
+      --card: #ffffff;
+      --accent: #2867c7;
+    }
+
+    body.dark {
+      --bg: #171b24;
+      --text: #edf1f7;
+      --card: #252c38;
+      --accent: #78aaff;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Arial, sans-serif;
+      transition: background-color 180ms ease, color 180ms ease;
+    }
+
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 18px max(24px, calc((100% - 900px) / 2));
+      background: var(--card);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+    }
+
+    .top-bar h1 {
+      margin: 0;
+      font-size: 1.6rem;
+    }
+
+    .theme-button {
+      border: 0;
+      border-radius: 8px;
+      padding: 11px 16px;
+      background: var(--accent);
+      color: #fff;
+      cursor: pointer;
+      font: inherit;
+      font-weight: bold;
+    }
+
+    .theme-button:hover {
+      filter: brightness(0.92);
+    }
+
+    .posts {
+      display: grid;
+      gap: 20px;
+      max-width: 900px;
+      margin: 36px auto;
+      padding: 0 24px;
+    }
+
+    .post {
+      padding: 24px;
+      border-radius: 12px;
+      background: var(--card);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+    }
+
+    .post h2 {
+      margin: 0 0 8px;
+    }
+
+    .post time {
+      display: block;
+      margin-bottom: 16px;
+      color: var(--accent);
+      font-size: 0.9rem;
+    }
+
+    .post p {
+      margin: 0;
+      line-height: 1.6;
+    }
+
+    @media (max-width: 520px) {
+      .top-bar {
+        padding: 16px 20px;
+      }
+
+      .posts {
+        margin-top: 24px;
+        padding: 0 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="top-bar">
+    <h1>My Blog</h1>
+    <button class="theme-button" id="themeToggle" type="button">Dark mode</button>
+  </header>
+
+  <main class="posts">
+    <article class="post">
+      <h2>Finding Calm in the Everyday</h2>
+      <time datetime="2026-11-20">November 20, 2026</time>
+      <p>Small moments of rest can make a busy day feel more balanced. Step outside, take a deep breath, and give yourself time to reset.</p>
+    </article>
+    <article class="post">
+      <h2>A Few Notes on Slow Travel</h2>
+      <time datetime="2026-11-12">November 12, 2026</time>
+      <p>Taking the scenic route leaves room for unexpected discoveries. Spend a little longer in each place and let the local rhythm guide you.</p>
+    </article>
+  </main>
+
+  <script>
+    const themeToggle = document.getElementById("themeToggle");
+    const savedTheme = localStorage.getItem("theme");
+
+    if (savedTheme === "dark") {
+      document.body.classList.add("dark");
+    }
+    themeToggle.textContent = document.body.classList.contains("dark") ? "Light mode" : "Dark mode";
+
+    themeToggle.addEventListener("click", () => {
+      const isDark = document.body.classList.toggle("dark");
+      themeToggle.textContent = isDark ? "Light mode" : "Dark mode";
+      localStorage.setItem("theme", isDark ? "dark" : "light");
+    });
+  </script>
+</body>
+</html>

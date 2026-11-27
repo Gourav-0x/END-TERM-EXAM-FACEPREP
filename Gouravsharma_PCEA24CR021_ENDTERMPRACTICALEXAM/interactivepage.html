@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Travel Photo Gallery</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 32px;
+      background: #f2f5f8;
+      color: #17212b;
+      font-family: Arial, sans-serif;
+    }
+
+    h1 {
+      margin: 0 0 24px;
+      text-align: center;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .tile {
+      display: flex;
+      min-height: 190px;
+      align-items: center;
+      justify-content: center;
+      border-radius: 14px;
+      color: white;
+      cursor: pointer;
+      font-size: 1.4rem;
+      font-weight: bold;
+      text-shadow: 0 2px 5px rgba(0, 0, 0, 0.45);
+      transition: transform 180ms ease, box-shadow 180ms ease;
+    }
+
+    .tile:hover {
+      transform: scale(1.04);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    .lightbox {
+      position: fixed;
+      z-index: 10;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: rgba(0, 0, 0, 0.82);
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .lightbox-content {
+      position: relative;
+      width: min(800px, 90vw);
+    }
+
+    .lightbox-tile {
+      display: flex;
+      min-height: min(65vh, 560px);
+      align-items: center;
+      justify-content: center;
+      border-radius: 16px;
+      color: white;
+      font-size: clamp(2rem, 6vw, 4rem);
+      font-weight: bold;
+      text-shadow: 0 3px 8px rgba(0, 0, 0, 0.5);
+    }
+
+    .close {
+      position: absolute;
+      top: -42px;
+      right: 0;
+      border: 0;
+      background: transparent;
+      color: white;
+      cursor: pointer;
+      font-size: 2rem;
+      line-height: 1;
+    }
+
+    @media (max-width: 650px) {
+      body {
+        padding: 22px 16px;
+      }
+
+      .gallery {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .tile {
+        min-height: 150px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Travel Gallery</h1>
+    <section class="gallery" aria-label="Travel destinations">
+      <div class="tile" style="background: linear-gradient(135deg, #1e3c72, #6dd5ed);">Mountain</div>
+      <div class="tile" style="background: linear-gradient(135deg, #00c6ff, #f0c27b);">Beach</div>
+      <div class="tile" style="background: linear-gradient(135deg, #134e5e, #71b280);">Forest</div>
+      <div class="tile" style="background: linear-gradient(135deg, #c7903f, #f6d365);">Desert</div>
+      <div class="tile" style="background: linear-gradient(135deg, #434343, #8e9eab);">City</div>
+      <div class="tile" style="background: linear-gradient(135deg, #2193b0, #6dd5ed);">Lake</div>
+    </section>
+  </main>
+
+  <div class="lightbox hidden" id="lightbox" aria-hidden="true">
+    <div class="lightbox-content">
+      <button class="close" id="closeLightbox" type="button" aria-label="Close viewer">&times;</button>
+      <div class="lightbox-tile" id="largeTile"></div>
+    </div>
+  </div>
+
+  <script>
+    const tiles = document.querySelectorAll(".tile");
+    const lightbox = document.getElementById("lightbox");
+    const largeTile = document.getElementById("largeTile");
+    const closeButton = document.getElementById("closeLightbox");
+
+    function closeLightbox() {
+      lightbox.classList.add("hidden");
+      lightbox.setAttribute("aria-hidden", "true");
+    }
+
+    for (const tile of tiles) {
+      tile.addEventListener("click", () => {
+        largeTile.textContent = tile.textContent;
+        largeTile.style.background = getComputedStyle(tile).background;
+        lightbox.classList.remove("hidden");
+        lightbox.setAttribute("aria-hidden", "false");
+      });
+    }
+
+    closeButton.addEventListener("click", closeLightbox);
+    lightbox.addEventListener("click", (event) => {
+      if (event.target === lightbox) {
+        closeLightbox();
+      }
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && !lightbox.classList.contains("hidden")) {
+        closeLightbox();
+      }
+    });
+  </script>
+</body>
+</html>
